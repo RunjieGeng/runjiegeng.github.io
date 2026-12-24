@@ -5,23 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Runjie (Roger) Geng — Finance, ICEF HSE</title>
   <meta name="description" content="Research and publications of Runjie (Roger) Geng, Assistant Professor in Finance at ICEF, Higher School of Economics, Moscow.">
-  <meta name="theme-color" content="#fcfbf9">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAgMAAAAOFJJnAAAACVBMVEX///9SeczYWk087T/aAAAAAXRSTlMAQObYZgAAADtJREFUGNNjYMACQkNDA1YtQGKEEmawhgZANCMxGIhigAwgnQFkojACIDbDGWCHhYYy4GUwwGgEAw0AAM1hLOOor6doAAAAAElFTkSuQmCC">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDxwYXRoIGZpbGw9IiM1Mjc5Y2MiIGQ9Ik00IDFIMTFWNEg1VjVINFYxMUg1VjEySDExVjExSDEyVjEwSDhWN0gxNVYxMkgxNFYxNEgxMlYxNUg0VjE0SDJWMTJIMVY0SDJWMkg0WiIvPgogIDxwYXRoIGZpbGw9IiNkODVhNGQiIGQ9Ik0xMiAxSDE1VjRIMTJaIi8+Cjwvc3ZnPgo=">
   <style>
-/* IBM Plex Sans, regular and italic. The original OFL is bundled. */
+/* IBM Plex Sans Regular. The original OFL is bundled. */
 @font-face {
   font-family: "IBM Plex Sans";
   src: url("assets/IBMPlexSans-Regular.ttf") format("truetype");
   font-display: swap;
 }
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("assets/IBMPlexSans-Italic.ttf") format("truetype");
-  font-display: swap;
-  font-style: italic;
-}
 :root {
   --font: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --paper: #fcfbf9;
+  --paper: #ffffff;
   --ink: #232524;
   --body: #3d403e;
   --quiet: #61635f;
@@ -34,6 +30,7 @@
   --green: #37956c;
   --blue: #5279cc;
   --yellow: #d99d20;
+  --magenta: #b55798;
   --margin: clamp(1.4rem, 4.4vw, 4.25rem);
   --rail: clamp(11.5rem, 20vw, 13rem);
   --gutter: clamp(2.2rem, 5vw, 4.5rem);
@@ -49,6 +46,7 @@ body {
   font: 1rem/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }
+em,i,cite,address { font-style: normal; }
 h1,h2,h3,p,pre,figure { margin: 0; font-weight: 400; }
 a,button,summary { color: var(--link); -webkit-tap-highlight-color: var(--wash); }
 a { text-decoration: underline; text-decoration-color: var(--tint); text-decoration-thickness: .09em; text-underline-offset: .23em; }
@@ -86,10 +84,9 @@ h3 a { color: var(--ink); text-decoration: none; }
 h3 a:hover, h3 a:focus-visible { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .17em; text-decoration-color: var(--blue); }
 .meta { display: flex; flex-wrap: wrap; gap: .15rem .8rem; align-items: baseline; margin-top: .48rem; font-size: .92rem; line-height: 1.65; letter-spacing: -.012em; color: var(--quiet); }
 .meta .journal { font-family: var(--font); font-size: .95rem; }
-.journal em { font-style: italic; }
 .meta .collaborators + .journal { padding-left: .84rem; position: relative; }
 .meta .collaborators + .journal::before { position: absolute; content: ""; height: .95em; width: 1px; top: .35em; left: 0; background: #c9cbc5; }
-.question { font: italic 1.125rem/1.57 var(--font); color: #555753; margin-top: .96rem; letter-spacing: -.009em; text-wrap: balance; }
+.question { font: 400 1.125rem/1.57 var(--font); color: #555753; margin-top: .96rem; letter-spacing: -.009em; text-wrap: balance; }
 .actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem 1.5rem; margin-top: .7rem; font: .96rem/1.45 var(--font); letter-spacing: -.005em; }
 .action,summary { padding: .4rem 0; display: inline-flex; align-items: center; white-space: nowrap; cursor: pointer; }
 /* The tiny symbols use a single flat ink. Labels and links remain readable without them. */
@@ -211,6 +208,237 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
   pre { font-size: 8pt; }
   h1 { font-size: 30pt; }
 }
+
+/* Consistency tolerance */
+[data-ct] {
+  --ct-ink: var(--ink,#232524);
+  --ct-body: var(--body,#3d403e);
+  --ct-quiet: var(--quiet,#61635f);
+  --ct-line: var(--blue,#5279cc);
+  --ct-red: var(--red,#d85a4d);
+  --ct-yellow: var(--yellow,#d99d20);
+  --ct-green: var(--green,#37956c);
+  --ct-rule: var(--rule,#d6d7d3);
+  --ct-grid: rgb(82 121 204 / 12%);
+  --ct-wash: rgb(82 121 204 / 10%);
+  container: consistency / inline-size;
+  background: white;
+  color: var(--ct-ink);
+  font: 400 1rem/1.45 var(--font,"IBM Plex Sans","Helvetica Neue",Arial,sans-serif);
+  font-style: normal;
+  letter-spacing: -.01em;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+[data-ct] *, [data-ct] *::before, [data-ct] *::after { box-sizing: border-box; }
+[data-ct] [hidden] { display: none !important; }
+[data-ct] button {
+  font: inherit; color: var(--ct-ink); letter-spacing: inherit;
+  background: transparent; border: none; margin: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; cursor: pointer; touch-action: manipulation; border-radius: 3px;
+}
+[data-ct] button:disabled { cursor: default; opacity: .46; }
+[data-ct] button:enabled:hover { color: var(--ct-ink); text-decoration: underline; text-underline-offset: .23em; }
+[data-ct] :focus-visible { outline: 2px solid var(--ct-line); outline-offset: 4px; }
+[data-ct] svg { display: block; overflow: visible; flex: none; pointer-events: none; }
+[data-ct] .ct-pixel { width: 16px; height: 16px; fill: currentColor; shape-rendering: crispEdges; }
+[data-ct] .ct-top { display:flex; align-items: center; gap: .5rem 1rem; justify-content: space-between; }
+[data-ct] .ct-title {
+  font: inherit; font-size: clamp(1.28rem,3.95cqi,1.76rem);
+  letter-spacing: -.035em; line-height: 1.18; margin: 0; color: var(--ct-ink);
+  text-wrap: balance;
+}
+[data-ct] .ct-progress { display:flex; gap: .57rem; align-items:center; white-space:nowrap; color:var(--ct-quiet); font-size: .9rem; }
+[data-ct] .ct-progress span { display:flex; gap: 4px; }
+[data-ct] .ct-progress i { width: 9px; height: 9px; background: rgb(82 121 204 / 20%); }
+[data-ct] .ct-progress .ct-current { background: var(--ct-line); }
+[data-ct] .ct-progress .ct-done { background: var(--ct-green); }
+[data-ct] .ct-desc { color: var(--ct-body); margin: .52rem 0 1.12rem; line-height: 1.5; text-wrap: pretty; }
+[data-ct] .ct-board {
+  height: clamp(192px,36cqi,262px); width:100%;
+  position: relative; isolation: isolate;
+  border: 1px solid var(--ct-rule); border-bottom-color: rgb(82 121 204 / 42%);
+  overflow: hidden; border-radius: 3px;
+  background-color: white;
+  background-image: linear-gradient(to right,var(--ct-grid) 1px, transparent 1px),
+                    linear-gradient(to bottom,var(--ct-grid) 1px, transparent 1px);
+  background-size: 5% 100%,100% 12.5%; background-position: -1px -1px;
+}
+[data-ct] .ct-board:focus-visible { outline-offset: 2px; }
+[data-ct] .ct-board[data-mode="draw"] {
+  touch-action:none; cursor: crosshair; -webkit-touch-callout:none;
+  user-select: none; -webkit-user-select: none;
+}
+[data-ct] .ct-board > * { pointer-events: none; position:absolute; }
+[data-ct] .ct-full { inset:0; width:100%; height:100%; }
+[data-ct] .ct-cloud { width: 11%; }
+[data-ct] .ct-cloud-a { top: 21%; left: 6%; }
+[data-ct] .ct-cloud-b { top: 11%; left: 40%; width: 7.6%; }
+[data-ct] .ct-cloud-c { top: 45%; right: 4.5%; width: 7.5%; }
+[data-ct] .ct-mark { width: 13.5%; height:auto; left: 71%; bottom: 42%; transform: translate(-2%,3%); }
+[data-ct] .ct-glint { width: 2.4%; height:auto; color:var(--ct-yellow); }
+[data-ct] .ct-one { top: 23%; left:65%; }
+[data-ct] .ct-two { top: 40%; left:13%; width: 1.8%; }
+[data-ct] .ct-three { top: 27%; right:11%; width: 1.6%; }
+[data-ct] .ct-birds { left: 49%; top: 25%; width: 7.8%; }
+[data-ct] .ct-hint {
+  inset: 0; display:flex; align-items:center; justify-content:center; gap:.6rem;
+  font-size:1.02rem; color:var(--ct-quiet);
+}
+[data-ct] .ct-hint svg { width: 1.32rem; height:1.32rem; }
+[data-ct] .ct-cursor { border-radius: 50%; transform:translate(-50%,-50%); width:13px; height:13px; background:var(--ct-red); border:2px solid white; box-shadow: 0 0 0 1px var(--ct-ink); }
+[data-ct] .ct-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1.35rem; margin-top:1.02rem; min-height:46px; }
+[data-ct] button[data-primary] {
+  background: var(--ct-wash); color: var(--ct-ink); border:1px solid var(--ct-line); padding:.62rem 1.18rem;
+  min-height:46px; border-radius:4px; white-space:nowrap; font-size:1rem; letter-spacing:-.01em;
+}
+[data-ct] button[data-primary]:enabled:hover { color:var(--ct-ink); background:rgb(82 121 204 / 19%); text-decoration:none; }
+[data-ct] button[data-primary]:enabled:active { transform: translateY(1px); }
+[data-ct] button[data-primary] .ct-pixel { color:var(--ct-line); }
+[data-ct] .ct-spacer { flex:1; }
+[data-ct] button[data-exit] { color:var(--ct-quiet); flex:none; min-width:44px; min-height:44px; margin-left:auto; }
+[data-ct] [data-exit]:hover { text-decoration-color:var(--ct-red); }
+[data-ct] .ct-check {
+  display:flex; align-items:center; gap:.52rem; cursor:pointer; font-size:.915rem; color: var(--ct-quiet); min-height:44px;
+}
+[data-ct] .ct-check input { margin:0; width:1rem; height:1rem; accent-color:var(--ct-line); cursor:pointer; }
+[data-ct] .ct-timer { display:flex; align-items:center; gap: 1rem; flex:1; }
+[data-ct] .ct-time { color: var(--ct-body); min-width:2.2em; font-size:1.17rem; display:flex; gap:.4em; align-items:center; }
+[data-ct] .ct-time svg { color:var(--ct-line); }
+[data-ct] .ct-track { flex:1; height:5px; background:var(--ct-wash); }
+[data-ct] .ct-track span { background:var(--ct-line); display:block; height:100%; transform-origin:left; }
+[data-ct] .ct-bar button:not([data-primary]) { font-size:.92rem; }
+[data-ct] .ct-legend { display:flex; align-items:center; gap:1rem; color:var(--ct-body); font-size:.9rem; }
+[data-ct] .ct-legend span { display:inline-flex; gap:.42rem; align-items:center; white-space:nowrap; }
+[data-ct] .ct-legend span::before { content:""; width:1.48rem; border-top:3px solid var(--ct-line); }
+[data-ct] .ct-legend span + span::before { border-top:3px dashed var(--ct-red); }
+[data-ct] .ct-help { color:var(--ct-quiet); margin:.55rem 0 0; font-size:.88rem; line-height:1.55; }
+[data-ct] .ct-total { display:flex; align-items:center; justify-content:space-between; gap:.4em; }
+[data-ct] .ct-total strong { color:var(--ct-line); font:inherit; font-size:clamp(2rem,6.8cqi,3rem); letter-spacing:-.045em; line-height:1; }
+[data-ct] .ct-recap { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(6px,2cqi,15px); }
+[data-ct] .ct-mini { min-width:0; width:100%; display:block; }
+
+[data-ct] .ct-mini div:last-child { margin-top:.38rem; display:flex; align-items:baseline; gap:.35rem; justify-content:space-between; color:var(--ct-quiet); font-size:.9rem; }
+[data-ct] .ct-mini b { color:var(--ct-ink); font-weight:400; font-size:1.12rem; }
+[data-ct] .ct-paper {
+  margin:1rem 0 1.1rem; padding-top:1.1rem; border-top:1px solid var(--ct-rule);
+  text-wrap:pretty; color:var(--ct-body); font-size:1rem; line-height:1.58;
+}
+[data-ct] .ct-paper h5 {
+  color:var(--ct-ink); margin:.8rem 0 .58rem; text-wrap:balance;
+  font:inherit; font-size:clamp(1.19rem,3.15cqi,1.42rem); line-height:1.25; letter-spacing:-.027em;
+}
+[data-ct] .ct-paper div+div, [data-ct] .ct-info .ct-answer div+div { margin-top:.65rem; }
+[data-ct] .ct-fold { font-size:.94rem; }
+[data-ct][data-stage="summary"] .ct-fold { border-top:1px solid var(--ct-rule); }
+[data-ct] .ct-fold > button {
+  min-height:46px; text-align:left; justify-content:space-between; line-height:1.42;
+  gap:1rem; width:100%; padding:.58rem 0; color:var(--ct-ink);
+}
+[data-ct] .ct-fold > button:hover { text-decoration-color:var(--ct-line); }
+[data-ct] .ct-fold > button::after {
+  content:""; flex:none; margin:0 .22rem; width:14px; height:14px;
+  background:linear-gradient(var(--ct-line),var(--ct-line)) center / 14px 2px no-repeat,
+             linear-gradient(var(--ct-line),var(--ct-line)) center / 2px 14px no-repeat;
+}
+[data-ct] .ct-fold > button[aria-expanded="true"]::after { background-size:14px 2px,0 0; }
+[data-ct][data-stage="result"] .ct-fold > button { width:auto; font-size:.9rem; gap:.28rem; }
+[data-ct][data-stage="result"] .ct-fold { margin-top:.28rem; }
+[data-ct] .ct-answer { color:var(--ct-body); line-height:1.55; padding:.08rem 0 .85rem; text-wrap:pretty; }
+[data-ct] .ct-answer .ct-flat { height:clamp(138px,26cqi,185px); margin:.85rem 0 .5rem; }
+[data-ct] .ct-answer .ct-legend { margin:0 0 .52rem; }
+[data-ct] .ct-answer .ct-legend span { font-size:.86rem; }
+[data-ct] .ct-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path: inset(50%); white-space:nowrap; }
+@container consistency (max-width: 29rem) {
+  [data-ct] .ct-bar .ct-legend { width:100%; order:-1; padding:.1rem 0 .5rem; }
+}
+@container consistency (max-width: 32rem) {
+  [data-ct] .ct-top { align-items:flex-start; }
+  [data-ct] .ct-title { font-size:1.36rem; }
+  [data-ct] .ct-desc { font-size:.96rem; margin:.58rem 0 .86rem; }
+  [data-ct] .ct-progress { margin-top:.2rem; flex-direction:column; gap:.32rem; align-items:flex-end; font-size:.8rem; }
+  [data-ct] .ct-progress i { width:8px; height:8px; }
+  [data-ct] .ct-bar { gap:.15rem .93rem; flex-wrap:wrap; margin-top:.78rem; }
+  [data-ct] button[data-primary] { padding:.65rem 1rem; font-size:.96rem; }
+  [data-ct] .ct-bar button:not([data-primary]) { font-size:.9rem; gap:.33rem; }
+  [data-ct] .ct-legend { font-size:.82rem; gap:.78rem; }
+  [data-ct] .ct-legend span::before { width: 1.02rem; }
+  [data-ct] .ct-legend span { gap:.25rem; }
+  [data-ct] .ct-mini div:last-child { font-size:.8rem; flex-direction:column; gap:0; }
+  [data-ct] .ct-check { font-size:.85rem; gap:.35rem; }
+  [data-ct] .ct-mark { width:17%; }
+  [data-ct] .ct-cloud { width:13%; }
+  [data-ct] .ct-cloud-b { width:10%; }
+  [data-ct] .ct-birds { width:11%; }
+  [data-ct] .ct-glint { width:3.1%; }
+  [data-ct] .ct-one { left:64%; }
+  [data-ct] .ct-two, [data-ct] .ct-three { width:2.4%; }
+  [data-ct] .ct-board { background-size:10% 100%,100% 12.5%; }
+}
+@container consistency (max-width: 23rem) {
+  [data-ct] .ct-board { height:168px; }
+  [data-ct] .ct-bar { gap:.15rem .72rem; }
+  [data-ct] button[data-primary] { padding:.57rem .85rem; }
+  [data-ct] .ct-total .ct-title { font-size:1.22rem; }
+  [data-ct] .ct-progress { font-size:.78rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-ct] .ct-glint { animation: ct-shimmer 3.6s steps(2) infinite; }
+  [data-ct] .ct-two { animation-delay:-1.6s; }
+  [data-ct] .ct-three { animation-delay:-2.4s; }
+  @keyframes ct-shimmer { 0%,45%,100% {opacity:1} 56%,69% {opacity:.24} }
+}
+@media print { [data-ct] { display:none; } }
+@media (forced-colors: active) {
+  [data-ct] .ct-board { border:1px solid CanvasText; }
+  [data-ct] .ct-trace { stroke:CanvasText; }
+  [data-ct] .ct-fold > button::after { content:"+"; }
+  [data-ct] .ct-fold > button[aria-expanded=true]::after { content:"−"; }
+  [data-ct] button { border:1px solid ButtonText; }
+}
+[data-ct] [data-example] svg { position:absolute; }
+[data-ct] .ct-pixel { fill-rule: evenodd; }
+[data-ct] .ct-mini .ct-board { height:clamp(68px,15cqi,115px); background-size:20% 100%,100% 25%; }
+
+[data-ct] .ct-keys { display:none; }
+[data-ct] [data-mode="draw"]:focus-visible .ct-hint:not([hidden]) + .ct-keys {
+  display:block; left:.6rem; right:.6rem; bottom:.55rem;
+  color:var(--ct-quiet); background:rgba(255,255,255,.92); font-size:.85rem; text-align:center;
+}
+[data-ct] [data-mode="draw"]:focus:not(:focus-visible) { outline:none; }
+@container consistency (max-width: 32rem) {
+  [data-ct]:is([data-stage=draw],[data-stage=watch],[data-stage=result]) .ct-desc { min-height: 3em; }
+  [data-ct] .ct-board .ct-keys { font-size:.8rem; }
+}
+@container consistency (max-width: 23rem) {
+  [data-ct]:is([data-stage=draw],[data-stage=watch],[data-stage=result]) .ct-top { min-height:3.2rem; }
+  [data-ct]:is([data-stage=draw],[data-stage=watch],[data-stage=result]) .ct-title { max-width: 11rem; }
+}
+@container consistency (max-width: 18rem) {
+  [data-ct] .ct-bar { column-gap:.45rem; }
+  [data-ct] .ct-top { column-gap:.4rem; }
+  [data-ct] .ct-title { font-size:1.22rem; }
+  [data-ct] .ct-total { flex-wrap:wrap; }
+  [data-ct] .ct-paper { font-size:.94rem; }
+}
+
+/* Keep all the paper's controls together, and keep the audio credit beside its link. */
+#wp1-illustration { --accent: var(--magenta); }
+/* Finish the browser's keyboard focus scroll before changing the active game view. */
+html:has(#wp1-illustration[open]:focus-within) { scroll-behavior: auto; }
+#wp1-illustration .game-panel { margin-top: 1.05rem; }
+#wp1-audio-note { flex: 0 0 100%; order: 1; margin-top: .45rem; }
+@media (max-width: 47.99rem) {
+  #wp1-illustration .game-panel { padding-left: .8rem; }
+  #wp1-audio-note { margin-top: .55rem; }
+}
+@media print {
+  #wp1-illustration, #wp1-illustration .game-panel { display: none; }
+}
   </style>
 </head>
 <body>
@@ -222,6 +450,7 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
       <path id="px-sound" d="M0 5H3V3H5V1H8V15H5V13H3V11H0Z M10 5H12V11H10Z M12 2H14V4H16V12H14V14H12V12H14V4H12Z"/>
       <path id="px-mail" fill-rule="evenodd" d="M0 2H16V14H0Z M4 4H12V6H10V8H6V6H4Z M2 6H4V8H6V10H10V8H12V6H14V12H2Z"/>
       <path id="px-arrow" d="M4 2H14V12H12V6H10V8H8V10H6V12H4V14H2V12H4V10H6V8H8V6H10V4H4Z"/>
+      <path id="px-controller" fill-rule="evenodd" d="M2 2H7V3H9V2H14V3H15V7H16V13H15V14H13V13H12V12H11V11H5V12H4V13H3V14H1V13H0V7H1V3H2Z M4 5H5V7H7V8H5V10H4V8H2V7H4Z M9 7H11V9H9Z M12 5H14V7H12Z"/>
     </defs>
   </svg>
   <a class="skip" href="#publications">Skip to research</a>
@@ -248,7 +477,7 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
         <p class="affiliation">International College of Economics and Finance&nbsp;(ICEF)<br>Higher School of Economics, Moscow</p>
       </div>
       <p class="bio">My research spans asset pricing, financial economics, behavioral <span style="white-space:nowrap">macro-finance</span>, and general equilibrium theory.</p>
-      <div class="intro-email"><a class="email" href="mailto:rgeng@hse.ru"><span class="label">rgeng@hse.ru</span><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-mail"/></svg></a></div>
+      <div class="intro-email"><a class="email" href="mailto:rgeng@hse.ru"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-mail"/></svg><span class="label">rgeng@hse.ru</span></a></div>
     </header>
 
     <section class="section split" id="publications" aria-labelledby="publications-heading">
@@ -257,7 +486,7 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
         <article id="pub1" aria-labelledby="pub1-title">
           <h3 id="pub1-title"><a href="https://www.sciencedirect.com/science/article/pii/S0304406823000599" target="_blank" rel="noopener noreferrer">Stochastic overlapping generations with non-convex budget sets</a></h3>
           <p class="meta"><span class="collaborators">with <a href="https://sites.google.com/site/fkubler/" target="_blank" rel="noopener noreferrer">Felix Kubler</a></span>
-            <span class="journal"><em>Journal of Mathematical Economics</em>, 112&nbsp;(2024),&nbsp;102987</span></p>
+            <span class="journal">Journal of Mathematical Economics, 112&nbsp;(2024),&nbsp;102987</span></p>
           <p class="question">When do non-convex budgets and discrete choices still allow a competitive equilibrium?</p>
           <div class="actions">
             <a class="action paper" href="https://www.sciencedirect.com/science/article/pii/S0304406823000599" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-paper"/></svg><span class="label">Published paper</span></a>
@@ -318,15 +547,434 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
 }</pre>
               </div>
             </details>
-            <a class="action audio" href="https://notebooklm.link.google/vZg1zZsy03mY" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-sound"/></svg><span class="label">Audio overview</span></a>
+            <details id="wp1-illustration">
+              <summary><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-controller"/></svg><span class="label">Illustration</span></summary>
+              <div class="panel game-panel">
+<section data-ct aria-label="Test your consistency tolerance">
+<div class="ct-top">
+  <h4 class="ct-title" data-heading>Test your consistency tolerance</h4>
+  <div class="ct-progress"><span aria-hidden="true"><i></i><i></i><i></i></span><div data-count>3 rounds</div></div>
+</div>
+<div class="ct-total" hidden>
+  <h4 class="ct-title">Your consistency tolerance</h4><strong data-average></strong>
+</div>
+<div class="ct-desc" data-desc></div>
+<div class="ct-board" data-plot>
+  <div class="ct-full" data-example aria-hidden="true">
+    <svg class="ct-full" viewBox="0 0 720 240" preserveAspectRatio="none">
+      <path fill="var(--ct-line)" fill-opacity=".15" d="M0 223 C84 221 110 53 210 53 S317 172 396 172 S485 102 552 102 S630 220 720 223 V240H0Z"/>
+      <path fill="var(--ct-line)" opacity=".13" d="M0 232 Q66 224 109 159 Q147 109 194 128 T299 200 Q363 230 432 211 C500 191 493 146 552 154 S622 235 720 231 V240H0Z"/>
+      <path fill="none" stroke="var(--ct-line)" stroke-width="2.8" vector-effect="non-scaling-stroke" d="M0 223 C84 221 110 53 210 53 S317 172 396 172 S485 102 552 102 S630 220 720 223"/>
+      <path fill="none" stroke="var(--ct-red)" stroke-dasharray="7 6" stroke-width="2.7" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M0 232 C31 231 61 213 83 180 S133 125 148 110 Q187 63 230 74 C266 79 285 124 310 142 S349 196 404 193 Q445 192 476 163 Q490 150 512 139"/>
+    </svg>
+    <svg class="ct-cloud ct-cloud-a" shape-rendering="crispEdges" viewBox="0 0 27 11"><path fill="var(--ct-line)" fill-opacity="0.21" d="M0 9H2V6H6V4H9V1H16V3H19V6H24V8H27V11H0Z"/><path fill="white" fill-opacity="0.8" d="M3 9V7H7V5H10V2H15V4H18V7H22V9Z"/><path fill="var(--ct-line)" fill-opacity="0.2" d="M0 10H27V11H0Z"/></svg>
+    <svg class="ct-cloud ct-cloud-b" shape-rendering="crispEdges" viewBox="0 0 27 11"><path fill="var(--ct-line)" fill-opacity="0.21" d="M0 9H2V6H6V4H9V1H16V3H19V6H24V8H27V11H0Z"/><path fill="white" fill-opacity="0.8" d="M3 9V7H7V5H10V2H15V4H18V7H22V9Z"/><path fill="var(--ct-line)" fill-opacity="0.2" d="M0 10H27V11H0Z"/></svg>
+    <svg class="ct-cloud ct-cloud-c" shape-rendering="crispEdges" viewBox="0 0 27 11"><path fill="var(--ct-line)" fill-opacity="0.21" d="M0 9H2V6H6V4H9V1H16V3H19V6H24V8H27V11H0Z"/><path fill="white" fill-opacity="0.8" d="M3 9V7H7V5H10V2H15V4H18V7H22V9Z"/><path fill="var(--ct-line)" fill-opacity="0.2" d="M0 10H27V11H0Z"/></svg>
+    <svg class="ct-mark" shape-rendering="crispEdges" viewBox="0 0 27 27"><path fill="white" d="M20 0h2v1H20ZM19 1h1v1H19ZM22 1h1v1H22ZM18 2h1v1H18ZM23 2h1v1H23ZM17 3h1v1H17ZM24 3h1v1H24ZM16 4h1v1H16ZM25 4h1v1H25ZM15 5h1v1H15ZM26 5h1v1H26ZM14 6h1v1H14ZM26 6h1v1H26ZM13 7h1v1H13ZM25 7h1v1H25ZM12 8h1v1H12ZM24 8h1v1H24ZM11 9h1v1H11ZM23 9h1v1H23ZM10 10h1v1H10ZM22 10h1v1H22ZM9 11h1v1H9ZM21 11h1v1H21ZM8 12h1v1H8ZM20 12h1v1H20ZM7 13h1v1H7ZM19 13h1v1H19ZM6 14h1v1H6ZM18 14h1v1H18ZM5 15h1v1H5ZM17 15h1v1H17ZM4 16h1v1H4ZM16 16h1v1H16ZM4 17h1v1H4ZM15 17h1v1H15ZM3 18h1v1H3ZM14 18h1v1H14ZM3 19h1v1H3ZM13 19h1v1H13ZM2 20h1v1H2ZM12 20h1v1H12ZM2 21h1v1H2ZM11 21h1v1H11ZM1 22h1v1H1ZM9 22h2v1H9ZM1 23h1v1H1ZM7 23h2v1H7ZM0 24h1v1H0ZM5 24h2v1H5ZM1 25h1v1H1ZM3 25h2v1H3ZM2 26h1v1H2Z M2 22h1v1H2ZM2 23h2v1H2ZM1 24h4v1H1ZM2 25h1v1H2Z M5 17h1v1H5ZM4 18h3v1H4ZM4 19h4v1H4ZM3 20h6v1H3ZM3 21h7v1H3ZM3 22h6v1H3ZM4 23h3v1H4Z M18 3h2v1H18ZM19 4h2v1H19ZM16 5h1v1H16ZM20 5h2v1H20ZM16 6h2v1H16ZM21 6h2v1H21ZM17 7h2v1H17ZM22 7h2v1H22ZM18 8h2v1H18ZM23 8h1v1H23ZM19 9h2v1H19ZM20 10h2v1H20ZM5 16h2v1H5ZM6 17h2v1H6ZM7 18h2v1H7ZM8 19h2v1H8ZM9 20h2v1H9ZM10 21h1v1H10Z M15 6h1v1H15ZM14 7h3v1H14ZM13 8h3v1H13ZM12 9h3v1H12ZM11 10h3v1H11ZM10 11h3v1H10ZM9 12h3v1H9ZM8 13h3v1H8ZM7 14h3v1H7ZM6 15h3v1H6ZM7 16h1v1H7Z M16 8h2v1H16ZM15 9h4v1H15ZM14 10h4v1H14ZM13 11h4v1H13ZM12 12h4v1H12ZM11 13h4v1H11ZM10 14h4v1H10ZM9 15h4v1H9ZM8 16h4v1H8ZM8 17h3v1H8ZM9 18h1v1H9Z M18 10h2v1H18ZM17 11h4v1H17ZM16 12h4v1H16ZM15 13h4v1H15ZM14 14h4v1H14ZM13 15h4v1H13ZM12 16h4v1H12ZM11 17h4v1H11ZM10 18h4v1H10ZM10 19h3v1H10ZM11 20h1v1H11Z M17 4h2v1H17ZM17 5h3v1H17ZM18 6h2v1H18Z M20 6h1v1H20ZM19 7h3v1H19ZM20 8h3v1H20ZM21 9h2v1H21Z M20 1h2v1H20ZM19 2h4v1H19ZM20 3h3v1H20ZM21 4h1v1H21Z M23 3h1v1H23ZM22 4h3v1H22ZM22 5h4v1H22ZM23 6h3v1H23ZM24 7h1v1H24Z"/><path fill="var(--ct-ink)" d="M20 0h2v1H20ZM19 1h1v1H19ZM22 1h1v1H22ZM18 2h1v1H18ZM23 2h1v1H23ZM17 3h1v1H17ZM24 3h1v1H24ZM16 4h1v1H16ZM25 4h1v1H25ZM15 5h1v1H15ZM26 5h1v1H26ZM14 6h1v1H14ZM26 6h1v1H26ZM13 7h1v1H13ZM25 7h1v1H25ZM12 8h1v1H12ZM24 8h1v1H24ZM11 9h1v1H11ZM23 9h1v1H23ZM10 10h1v1H10ZM22 10h1v1H22ZM9 11h1v1H9ZM21 11h1v1H21ZM8 12h1v1H8ZM20 12h1v1H20ZM7 13h1v1H7ZM19 13h1v1H19ZM6 14h1v1H6ZM18 14h1v1H18ZM5 15h1v1H5ZM17 15h1v1H17ZM4 16h1v1H4ZM16 16h1v1H16ZM4 17h1v1H4ZM15 17h1v1H15ZM3 18h1v1H3ZM14 18h1v1H14ZM3 19h1v1H3ZM13 19h1v1H13ZM2 20h1v1H2ZM12 20h1v1H12ZM2 21h1v1H2ZM11 21h1v1H11ZM1 22h1v1H1ZM9 22h2v1H9ZM1 23h1v1H1ZM7 23h2v1H7ZM0 24h1v1H0ZM5 24h2v1H5ZM1 25h1v1H1ZM3 25h2v1H3ZM2 26h1v1H2Z"/><path fill="var(--ct-ink)" d="M2 22h1v1H2ZM2 23h2v1H2ZM1 24h4v1H1ZM2 25h1v1H2Z"/><path fill="var(--ct-yellow)" fill-opacity="0.34" d="M5 17h1v1H5ZM4 18h3v1H4ZM4 19h4v1H4ZM3 20h6v1H3ZM3 21h7v1H3ZM3 22h6v1H3ZM4 23h3v1H4Z"/><path fill="var(--ct-ink)" d="M18 3h2v1H18ZM19 4h2v1H19ZM16 5h1v1H16ZM20 5h2v1H20ZM16 6h2v1H16ZM21 6h2v1H21ZM17 7h2v1H17ZM22 7h2v1H22ZM18 8h2v1H18ZM23 8h1v1H23ZM19 9h2v1H19ZM20 10h2v1H20ZM5 16h2v1H5ZM6 17h2v1H6ZM7 18h2v1H7ZM8 19h2v1H8ZM9 20h2v1H9ZM10 21h1v1H10Z"/><path fill="var(--ct-yellow)" fill-opacity="0.4" d="M15 6h1v1H15ZM14 7h3v1H14ZM13 8h3v1H13ZM12 9h3v1H12ZM11 10h3v1H11ZM10 11h3v1H10ZM9 12h3v1H9ZM8 13h3v1H8ZM7 14h3v1H7ZM6 15h3v1H6ZM7 16h1v1H7Z"/><path fill="var(--ct-yellow)" fill-opacity="0.77" d="M16 8h2v1H16ZM15 9h4v1H15ZM14 10h4v1H14ZM13 11h4v1H13ZM12 12h4v1H12ZM11 13h4v1H11ZM10 14h4v1H10ZM9 15h4v1H9ZM8 16h4v1H8ZM8 17h3v1H8ZM9 18h1v1H9Z"/><path fill="var(--ct-yellow)" d="M18 10h2v1H18ZM17 11h4v1H17ZM16 12h4v1H16ZM15 13h4v1H15ZM14 14h4v1H14ZM13 15h4v1H13ZM12 16h4v1H12ZM11 17h4v1H11ZM10 18h4v1H10ZM10 19h3v1H10ZM11 20h1v1H11Z"/><path fill="var(--ct-line)" fill-opacity="0.1" d="M17 4h2v1H17ZM17 5h3v1H17ZM18 6h2v1H18Z"/><path fill="var(--ct-line)" fill-opacity="0.47" d="M20 6h1v1H20ZM19 7h3v1H19ZM20 8h3v1H20ZM21 9h2v1H21Z"/><path fill="var(--ct-red)" fill-opacity="0.53" d="M20 1h2v1H20ZM19 2h4v1H19ZM20 3h3v1H20ZM21 4h1v1H21Z"/><path fill="var(--ct-red)" d="M23 3h1v1H23ZM22 4h3v1H22ZM22 5h4v1H22ZM23 6h3v1H23ZM24 7h1v1H24Z"/></svg>
+    <svg class="ct-glint ct-one" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0H5V2H6V3H8V5H6V6H5V8H3V6H2V5H0V3H2V2H3Z"/></svg>
+    <svg class="ct-glint ct-two" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0H5V2H6V3H8V5H6V6H5V8H3V6H2V5H0V3H2V2H3Z"/></svg>
+    <svg class="ct-glint ct-three" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0H5V2H6V3H8V5H6V6H5V8H3V6H2V5H0V3H2V2H3Z"/></svg>
+    <svg class="ct-birds" viewBox="0 0 34 15" fill="var(--ct-line)" fill-opacity="0.8" shape-rendering="crispEdges"><path d="M0 8H5V10H8V12H10V10H13V8H18V10H14V12H11V14H7V12H4V10H0Z M21 0H25V2H29V0H33V2H30V4H28V5H26V4H24V2H21Z"/></svg>
+  </div>
+  <svg class="ct-full" data-lines aria-hidden="true" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+  <span class="ct-hint" hidden><svg aria-hidden="true" class="ct-pixel" viewBox="0 0 16 16"><path d="M1 11H3V9H5V7H7V5H9V3H11V1H13V3H15V5H13V7H11V9H9V11H7V13H5V15H1Z M3 11V13H5V11Z"/></svg>Draw here</span>
+  <span class="ct-keys" aria-hidden="true">Arrow keys move the pen. Space places a point.</span>
+  <span class="ct-cursor" hidden></span>
+</div>
+<div class="ct-recap" hidden></div>
+<div class="ct-bar">
+  <button type="button" data-primary></button>
+  <div class="ct-timer" hidden>
+    <span class="ct-time"><svg aria-hidden="true" class="ct-pixel" viewBox="0 0 16 16"><path d="M6 0H10V2H6ZM4 3H12V5H14V7H16V12H14V14H12V16H4V14H2V12H0V7H2V5H4ZM4 5V7H2V12H4V14H12V12H14V7H12V5ZM7 6H9V10H12V12H7Z"/></svg><span data-seconds></span></span>
+    <span class="ct-track"><span></span></span>
+  </div>
+  <div class="ct-spacer"></div>
+  <label class="ct-check"><input type="checkbox" data-free> Untimed</label>
+  <div class="ct-legend" hidden><span>Original</span><span>Your sketch</span></div>
+  <button type="button" data-exit hidden>Exit</button>
+</div>
+<div class="ct-help" data-help hidden></div>
+<div class="ct-paper" hidden>
+  <div>Here, you drew a one-dimensional distribution. Whatever you drew, the original curve stayed fixed.</div>
+  <h5>What if your drawing could change the original?</h5>
+  <div>In the paper, people form beliefs about how the economy moves from one state to the next. We represent these beliefs through a joint distribution of current and future economic states. By acting on their beliefs, people help shape the very outcomes they’re trying to predict.</div>
+  <div>How closely must their beliefs match the distribution they collectively generate?</div>
+</div>
+<div class="ct-fold ct-challenge" hidden>
+  <button type="button" data-flat aria-expanded="false">Could a straight line beat you in round 3?</button>
+  <div class="ct-answer" hidden>
+    <div data-verdict></div>
+    <div class="ct-board ct-flat" role="img" aria-label="The jagged blue curve from round three and a dashed red line at its average height.">
+      <svg class="ct-full" data-flat-plot viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <div class="ct-legend"><span>Original</span><span>Flat line</span></div>
+    <div>The peaks look dramatic, but the gaps are close by. The sand barely needs to move.</div>
+  </div>
+</div>
+<div class="ct-fold ct-info" hidden>
+  <button type="button" data-explain aria-expanded="false">How is this scored?</button>
+  <div class="ct-answer" hidden>
+    <div>We use the bounded-Lipschitz distance between the two distributions.</div>
+    <div>Imagine the two curves as piles containing the same amount of sand. What’s the smallest average distance the grains must move sideways to turn one pile into the other? Your score is that distance as a percentage of the grid’s width.</div>
+  </div>
+</div>
+<div class="ct-sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript>Please enable JavaScript to play.</noscript>
+<script>
+(() => {
+  'use strict';
+  const root = document.currentScript.closest('[data-ct]');
+  const find = sel => root.querySelector(sel);
+  const plot = find('[data-plot]'), lines = find('[data-lines]');
+  const primary = find('[data-primary]'), exit = find('[data-exit]');
+  const free = find('[data-free]'), help = find('[data-help]'), info = find('.ct-info');
+  const hint = find('.ct-hint'), cursor = find('.ct-cursor'), recap = find('.ct-recap');
+  const desc = find('[data-desc]'), heading = find('[data-heading]'), live = find('.ct-sr');
+  const timer = find('.ct-timer'), clock = find('[data-seconds]'), bar = find('.ct-track span');
+  const scope = root.closest('details');
+  // These two small disclosures work independently of the host page's <details> styles.
+  const folds = [...root.querySelectorAll('.ct-fold')].map((box,i) => {
+    const button=box.querySelector('button'), answer=box.querySelector('.ct-answer');
+    const serial=[...document.querySelectorAll('[data-ct]')].indexOf(root);
+    answer.id='ct-'+serial+'-answer-'+i;
+    button.setAttribute('aria-controls',answer.id);
+    function setOpen(open) {
+      button.setAttribute('aria-expanded',String(open));
+      answer.hidden=!open;
+    }
+    button.addEventListener('click',() => setOpen(answer.hidden));
+    return setOpen;
+  });
+  const n = 600, duration = 3000;
+  const bins = fn => Array.from({length:n}, (_,i) => fn((i+.5)/n));
+  const steps = a => bins(x => a[Math.floor(x*a.length)]);
+  const fit = a => { const peak = Math.max(...a); return a.map(y => .81*y/peak); };
+  const targets = [
+    fit(bins(x => Math.exp(-.5*((x-.50)/.15)**2))),
+    fit(steps([.18,.18,.48,.48,.99,.99,.99,.61,.61,.84,.84,.28])),
+    fit(steps([2.2,.5,.4,.9, .6,.2,1.8,1.4, 2,0,2,0, .55,0,2.35,1.1, 1,.5,0,2.5]))
+  ];
+  const meanHeight = targets[2].reduce((s,x) => s+x,0)/n;
+  const flat = bins(() => meanHeight);
+  const alt = ['One smooth bell centered in the grid, with low tails.',
+    'Steps from left to right. Low, medium, high, medium, nearly high, low.',
+    'Twenty uneven steps. High at the left, several peaks in the middle, highest on the right.'];
+  const sum = a => a.reduce((s,y) => s+y,0);
+  function masses(a) {
+    const area = sum(a);
+    if (!(area>0)) throw new RangeError('Draw a curve above the baseline.');
+    return a.map(h => h/area);
+  }
+  // Exact integral of |F-G| for the two equal-width histograms.
+  // On [0,1], W1 = BL with Lip(f) <= 1 and sup |f| <= 1 separately.
+  function distance(a,b) {
+    const p=masses(a), q=masses(b);
+    let left=0, area=0;
+    for (let i=0; i<n; i++) {
+      const right = i===n-1 ? 0 : left+p[i]-q[i];
+      const u=Math.abs(left), v=Math.abs(right);
+      area += left*right<0 ? (u*u+v*v)/(u+v) : u+v;
+      left=right;
+    }
+    return area/(2*n);
+  }
+  function percent(v) {
+    return v<1e-12 ? '0%' : v<.0005 ? '<0.1%' : (v*100).toFixed(1)+'%';
+  }
+  function remark(a,b) {
+    // Compare the shares in three equal parts of the grid, independent of scale.
+    const p=masses(a), q=masses(b), extra=[0,0,0];
+    for (let i=0;i<n;i++) extra[Math.floor(i*3/n)]+=p[i]-q[i];
+    const most=Math.max(...extra);
+    if (most<.015) return 'You got the overall balance close.';
+    const where=['on the left','in the middle','on the right'][extra.indexOf(most)];
+    return 'You put '+(most<.06?'a little ':'')+'extra weight '+where+'.';
+  }
+  // Draw the full silhouette. Preserve abrupt jumps in both steps and sketches.
+  function trace(a,sketch,step,small) {
+    const y = i => +(200*(1-a[i])).toFixed(2);
+    let d = 'M0 '+y(0);
+    for (let i=1; i<n; i++) {
+      if (a[i]===a[i-1]) continue;
+      if (step || Math.abs(a[i]-a[i-1])>.065) d+='H'+i+'V'+y(i);
+      else {
+        if (i>1 && a[i-1]===a[i-2]) d+='H'+(i-.5);
+        d+='L'+(i+.5)+' '+y(i);
+      }
+    }
+    d+='H600';
+    const ink = sketch?'var(--ct-red)':'var(--ct-line)';
+    const dash = sketch ? (small?'5 3':'8 5') : 'none';
+    return '<path d="'+d+'V200H0Z" fill="'+ink+'" fill-opacity="'+(sketch ? .12 : .16)+'"/>'+
+      '<path class="ct-trace" d="'+d+'" fill="none" vector-effect="non-scaling-stroke" stroke="'+ink+
+      '" stroke-width="'+(small?1.7:2.65)+'" stroke-dasharray="'+dash+'" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  function pair(i,guess,small=false) {
+    return trace(targets[i],false,i>0,small)+trace(guess,true,false,small);
+  }
+  const symbols={
+    play:'M3 1H5V2H7V3H9V5H11V6H13V7H15V9H13V10H11V11H9V13H7V14H5V15H3Z',
+    next:'M0 7H12V5H10V3H8V1H10V3H12V5H14V7H16V9H14V11H12V13H10V15H8V13H10V11H12V9H0Z',
+    again:'M5 1H11V3H13V5H15V11H13V13H11V15H5V13H3V11H5V12H6V13H10V12H11V11H13V5H11V4H10V3H6V4H5V5H4V6H7V8H1V2H3V4H4V3H5Z'
+  };
+  function action(text,icon) {
+    primary.hidden=!text;
+    primary.disabled=false;
+    primary.textContent=text||'';
+    if (icon) primary.insertAdjacentHTML(icon==='next'?'beforeend':'afterbegin',
+      '<svg class="ct-pixel" viewBox="0 0 16 16" aria-hidden="true"><path d="'+symbols[icon]+'"/></svg>');
+  }
+  let mode='', round=0, scores=[], guesses=[], frame=0, epoch=0;
+  let heights=[], stroke=null, lastTap=null, keyboard=false, penX=0, penY=.5;
+  const focus = el => el.focus({preventScroll:true});
+  function view(next,title,caption) {
+    cancelAnimationFrame(frame);
+    ++epoch;
+    mode=next;
+    root.dataset.stage=mode;
+    const intro=mode==='intro', drawing=mode==='draw', watch=mode==='watch';
+    const summary=mode==='summary', result=mode==='result';
+    const timed=watch&&!free.checked;
+    heading.textContent=title;
+    desc.textContent=caption;
+    find('.ct-top').hidden=summary;
+    find('.ct-total').hidden=!summary;
+    find('[data-count]').textContent=intro?'3 rounds':'Round '+(round+1)+' of 3';
+    root.querySelectorAll('.ct-progress i').forEach((square,i) => {
+      square.className=intro?'':i<round||i===round&&result?'ct-done':i===round?'ct-current':'';
+    });
+    recap.hidden=!summary;
+    plot.hidden=summary;
+    plot.dataset.mode=mode;
+    plot.tabIndex=drawing?0:-1;
+    plot.setAttribute('role',drawing?'application':'img');
+    plot.setAttribute('aria-label',drawing?'Drawing grid. Use arrow keys to move, then Space to set points.':intro?
+      'Example of a curve and a remembered sketch.':watch?alt[round]:result?
+      'Blue original with your dashed red sketch. '+caption: 'Round paused.');
+    lines.replaceChildren();
+    find('[data-example]').hidden=!intro;
+    hint.hidden=!drawing;
+    plot.removeAttribute('aria-keyshortcuts');
+    if(drawing) plot.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown Space Enter');
+    cursor.hidden=true;
+    exit.hidden=intro;
+    find('.ct-check').hidden=!intro;
+    timer.hidden=!timed;
+    find('.ct-spacer').hidden=timed;
+    find('.ct-bar .ct-legend').hidden=!result;
+    help.hidden=true;
+    find('.ct-paper').hidden=!summary;
+    find('.ct-challenge').hidden=!summary;
+    info.hidden=!(result||summary);
+    folds.forEach(setOpen => setOpen(false));
+    live.textContent=intro?'':(summary?'Your consistency tolerance '+find('[data-average]').textContent:
+      'Round '+(round+1)+'. '+title.replace(/\.$/,''))+'. '+(watch?alt[round]+' ':'')+caption;
+  }
+  function begin() {
+    view('intro','Test your consistency tolerance',free.checked?'Study each curve at your own pace. Then hide it and draw what you saw.':'Watch a curve for 3 seconds. When it disappears, draw what you saw.');
+    action('Start game','play');
+  }
+  function reset() {
+    // Drop pointer capture and invalidate all handles before returning to the start.
+    const active=stroke;
+    stroke=null;
+    if (active && plot.hasPointerCapture(active.id)) plot.releasePointerCapture(active.id);
+    round=0; scores=[]; guesses=[]; heights=[]; lastTap=null; keyboard=false;
+    recap.replaceChildren();
+    find('[data-average]').textContent='';
+    find('[data-verdict]').textContent='';
+    find('[data-flat-plot]').replaceChildren();
+    begin();
+    focus(primary);
+    const bounds=root.getBoundingClientRect();
+    if (bounds.top<0||bounds.bottom>innerHeight) root.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  exit.addEventListener('click',reset);
+  function watch() {
+    const timed=!free.checked;
+    view('watch','Remember this curve',timed?'You’ll have as long as you like to draw it.':'Take your time. Hide the curve when you’re ready to draw.');
+    lines.innerHTML=trace(targets[round],false,round>0,false);
+    action(timed?'':'Hide & draw',timed?null:'next');
+    const box=plot.getBoundingClientRect();
+    if (box.bottom+68>innerHeight || box.top<70) plot.scrollIntoView({block:'center',behavior:'instant'});
+    if (!timed) { focus(primary); return; }
+    clock.textContent='3s';
+    bar.style.transform='scaleX(1)';
+    let start;
+    const thisView=epoch;
+    function tick(now) {
+      if (mode!=='watch'||thisView!==epoch) return;
+      if (document.hidden || (scope && !scope.open)) return pause();
+      if (start===undefined) start=now;
+      const left=duration-(now-start);
+      if (left<=0) return draw();
+      clock.textContent=Math.ceil(left/1000)+'s';
+      bar.style.transform='scaleX('+(matchMedia('(prefers-reduced-motion: reduce)').matches ?
+        Math.ceil(left/1000)/3 : left/duration)+')';
+      frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function pause() {
+    if (mode!=='watch' || free.checked) return;
+    view('paused','Round paused','Restart the 3-second preview when you’re ready.');
+    action('Show curve','play');
+  }
+  document.addEventListener('visibilitychange',() => { if (document.hidden) pause(); });
+  if (scope) scope.addEventListener('toggle',() => { if(!scope.open) pause(); });
+  function draw() {
+    view('draw','Draw what you remember','Drag across the grid or tap to connect points. Take your time.');
+    action('Compare');
+    heights=Array(n).fill(0);
+    stroke=null; lastTap=null; keyboard=false; penX=0; penY=.5;
+    refresh();
+    if (document.activeElement===document.body || root.contains(document.activeElement)) focus(plot);
+  }
+  function refresh(attempted=false) {
+    const valid=heights.some(v => v>0);
+    hint.hidden=valid||keyboard||!!stroke;
+    primary.disabled=!valid||!!stroke;
+    lines.innerHTML=valid?trace(heights,true,false,false):'';
+    if (!keyboard) {
+      cursor.hidden=true;
+      help.hidden=valid||!!stroke||!attempted;
+      help.textContent='Draw above the bottom edge to give your curve some area.';
+    }
+  }
+  function index(x) { return Math.min(n-1,Math.max(0,Math.floor(x*n))); }
+  // Interpolate in either direction. Each column keeps its highest ink.
+  function join(a,b) {
+    const i=index(a.x), j=index(b.x), count=Math.abs(j-i);
+    if (!count) { heights[i]=Math.max(heights[i],a.y,b.y); return; }
+    for (let k=0; k<=count; k++) {
+      const m=i+Math.sign(j-i)*k;
+      heights[m]=Math.max(heights[m],a.y+(b.y-a.y)*k/count);
+    }
+  }
+  function coords(e) {
+    const box=plot.getBoundingClientRect();
+    const unit=v=>Math.max(0,Math.min(1,v));
+    return {x:unit((e.clientX-box.left-plot.clientLeft)/plot.clientWidth),
+      y:unit(1-(e.clientY-box.top-plot.clientTop)/plot.clientHeight)};
+  }
+  function add(e) {
+    const p=coords(e);
+    if (!stroke.drag && Math.hypot(e.clientX-stroke.x,e.clientY-stroke.y)>3) stroke.drag=true;
+    join(stroke.end,p);
+    stroke.end=p;
+  }
+  plot.addEventListener('pointerdown',e => {
+    if (mode!=='draw'||stroke||e.button!==0||!e.isPrimary) return;
+    e.preventDefault();
+    keyboard=false; focus(plot);
+    const start=coords(e);
+    stroke={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false,end:start,before:heights.slice()};
+    plot.setPointerCapture(e.pointerId);
+    join(start,start); refresh();
+  });
+  plot.addEventListener('pointermove',e => {
+    if (!stroke || stroke.id!==e.pointerId) return;
+    for (const sample of e.getCoalescedEvents?.()||[]) add(sample);
+    add(e); refresh();
+  });
+  function finish(e) {
+    if (!stroke||stroke.id!==e.pointerId) return;
+    if (e.type!=='pointerup') {
+      // A canceled touch is not a new stroke.
+      heights=stroke.before; stroke=null; refresh(); return;
+    }
+    add(e);
+    if (!stroke.drag) {
+      if (lastTap) join(lastTap,stroke.end);
+      lastTap=stroke.end;
+    } else lastTap=null;
+    stroke=null;
+    refresh(true);
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) plot.addEventListener(type,finish);
+  plot.addEventListener('keydown',e => {
+    if (mode!=='draw'||stroke) return;
+    const key=e.key;
+    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter','Home','End'].includes(key)) return;
+    e.preventDefault();
+    keyboard=true;
+    const step=e.shiftKey ? .01 : .05, clamp=x=>Math.max(0,Math.min(1,+x.toFixed(3)));
+    if (key==='ArrowLeft') penX=clamp(penX-step);
+    if (key==='ArrowRight') penX=clamp(penX+step);
+    if (key==='Home') penX=0;
+    if (key==='End') penX=1;
+    if (key==='ArrowUp') penY=clamp(penY+step);
+    if (key==='ArrowDown') penY=clamp(penY-step);
+    if ((key===' '||key==='Enter')&&!e.repeat) {
+      const p={x:penX,y:penY};
+      join(lastTap||p,p); lastTap=p;
+    }
+    cursor.hidden=false;
+    cursor.style.left=penX*100+'%'; cursor.style.bottom=penY*100+'%';
+    cursor.style.transform='translate(-50%,50%)';
+    help.hidden=false;
+    help.textContent=lastTap&&!heights.some(v=>v>0)?'Set a point above the bottom edge to give your curve some area.':'Arrows move the pen. Space sets a point. Tab to compare.';
+    const change=(key===' '||key==='Enter')?'Point set. ':'';
+    live.textContent=change+'Across '+Math.round(penX*100)+'%, height '+Math.round(penY*100)+'%.';
+    refresh();
+  });
+  function compare() {
+    if (stroke||!heights.some(h=>h>0)) return;
+    const value=distance(heights,targets[round]);
+    guesses[round]=heights.slice(); scores[round]=value;
+    view('result',percent(value)+' away',value<1e-12?'A perfect match.':remark(heights,targets[round])+' A perfect match scores 0%.');
+    lines.innerHTML=pair(round,heights);
+    action(round===2?'See results':'Next round','next');
+    focus(primary);
+  }
+  function summary() {
+    find('[data-average]').textContent=percent(sum(scores)/scores.length);
+    view('summary','','Your average distance over three rounds. Zero tolerance would mean matching all three distributions exactly.');
+    recap.replaceChildren();
+    scores.forEach((s,i) => {
+      const cell=document.createElement('div');
+      cell.className='ct-mini';
+      cell.innerHTML='<div class="ct-board" aria-hidden="true"><svg class="ct-full" viewBox="0 0 600 200" preserveAspectRatio="none">'+pair(i,guesses[i],true)+'</svg></div>'+
+        '<div><span>Round '+(i+1)+'</span><b></b></div>';
+      cell.querySelector('b').textContent=percent(s);
+      recap.append(cell);
+    });
+    const sketch=percent(scores[2]), baseline=percent(distance(flat,targets[2]));
+    const verdict=sketch===baseline?'It’s a draw. Both score '+baseline+' to one decimal place.':
+      (scores[2]<distance(flat,targets[2])?'You beat the flat line. ':'The flat line wins. ')+
+      'Your sketch scored '+sketch+' and the flat line scored '+baseline+'.';
+    find('[data-verdict]').textContent=verdict;
+    find('[data-flat-plot]').innerHTML=pair(2,flat);
+    action('Play again','again'); focus(primary);
+    if (root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  primary.addEventListener('click',() => {
+    if (mode==='intro'||mode==='summary') {
+      round=0; scores=[]; guesses=[]; recap.replaceChildren(); watch();
+    }
+    else if (mode==='watch'&&free.checked) draw();
+    else if (mode==='paused') watch();
+    else if (mode==='draw') compare();
+    else if (mode==='result') { if (round<2) {round++; watch();} else summary(); }
+  });
+  free.addEventListener('change',() => {
+    if (mode==='intro') begin();
+  });
+  begin();
+})();
+</script>
+</section>
+              </div>
+            </details>
+            <a class="action audio" aria-describedby="wp1-audio-note" href="https://notebooklm.link.google/vZg1zZsy03mY" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-sound"/></svg><span class="label">Audio overview</span></a>
+            <p class="note" id="wp1-audio-note">This AI narration by Google NotebookLM may contain errors. See the paper for the full argument.</p>
           </div>
-          <p class="note">This AI narration by Google NotebookLM may contain errors. See the paper for the full argument.</p>
         </article>
 
         <article id="wp2" aria-labelledby="wp2-title">
           <h3 id="wp2-title"><a href="https://drive.google.com/file/d/10-TJ7aHMxRtBE7kdglp3TyY1tE0jbcck/view?usp=sharing" target="_blank" rel="noopener noreferrer">Recursive Equilibrium with Approximately Stationary Beliefs</a></h3>
           <p class="meta"><span class="collaborators">with <a href="https://www.allyquanzhang.com/wordpress/" target="_blank" rel="noopener noreferrer">Ally Quan Zhang</a></span>
-            <span class="journal">R&amp;R at <em>Theoretical Economics</em></span></p>
+            <span class="journal">R&amp;R at Theoretical Economics</span></p>
           <p class="question">Does a recursive equilibrium exist if beliefs need only be approximately stationary?</p>
           <div class="actions">
             <a class="action paper" href="https://drive.google.com/file/d/10-TJ7aHMxRtBE7kdglp3TyY1tE0jbcck/view?usp=sharing" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-paper"/></svg><span class="label">Paper (PDF)</span></a>
@@ -356,7 +1004,7 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
         <article id="wp3" aria-labelledby="wp3-title">
           <h3 id="wp3-title">Sequential Abatement Decisions: Does the First Mover Lead or Free-Ride?</h3>
           <p class="meta"><span class="collaborators">with Xiaoliang Li and <a href="https://www.allyquanzhang.com/wordpress/" target="_blank" rel="noopener noreferrer">Ally Quan Zhang</a></span>
-            <span class="journal">R&amp;R at <em>Economic Modelling</em></span></p>
+            <span class="journal">R&amp;R at Economic Modelling</span></p>
           <p class="question">Can cutting emissions first help a firm influence the tax it will face?</p>
           <div class="actions">
             <details id="wp3-abstract">
@@ -454,7 +1102,7 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
     <section class="section split" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <div class="contact-content">
-        <a class="email" href="mailto:rgeng@hse.ru"><span class="label">rgeng@hse.ru</span><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-mail"/></svg></a>
+        <a class="email" href="mailto:rgeng@hse.ru"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-mail"/></svg><span class="label">rgeng@hse.ru</span></a>
         <p>ICEF, Higher School of Economics, Moscow</p>
       </div>
     </section>
@@ -525,33 +1173,54 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
 
-/* Keep TeX support for future abstracts. The current page renders without a CDN. */
+/* Open the game in place. Keep the paper title visible when the screen is tall enough. */
 (() => {
-  const panels = Array.from(document.querySelectorAll('article .panel p'));
-  if (!panels.some(el => el.textContent.includes('$'))) return;
-  const root = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/';
-  const style = document.createElement('link');
-  style.rel = 'stylesheet';
-  style.href = root + 'katex.min.css';
-  document.head.append(style);
-  function load(file, callback) {
-    const tag = document.createElement('script');
-    tag.src = root + file;
-    tag.crossOrigin = 'anonymous';
-    tag.onload = callback;
-    document.head.append(tag);
+  const disclosure = document.getElementById('wp1-illustration');
+  const paper = disclosure.closest('article');
+  const panel = disclosure.querySelector('.panel');
+  const control = disclosure.querySelector('summary');
+  const nav = document.querySelector('.nav');
+  const game = panel.querySelector('[data-ct]');
+  const actions = game.querySelector('.ct-bar');
+  function reveal() {
+    if (!disclosure.open || window.matchMedia('print').matches) return;
+    const top = nav.offsetHeight + 16;
+    const bottom = window.innerHeight - 16;
+    const rect = panel.getBoundingClientRect();
+    if (rect.top >= top && rect.bottom <= bottom) return;
+    const target = [paper, control, panel].find(el =>
+      rect.bottom - el.getBoundingClientRect().top <= bottom - top
+    ) || panel;
+    target.scrollIntoView({block:'start',behavior:'instant'});
   }
-  load('katex.min.js', () => load('contrib/auto-render.min.js', () => {
-    panels.forEach(p => renderMathInElement(p, {
-      delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
-      throwOnError: false
-    }));
-  }));
+  disclosure.addEventListener('toggle', reveal);
+  // A tall sticky menu can cover the score when focus moves to a new control.
+  // Update only at round transitions, never during a stroke or while reading answers.
+  const keepVisible = new MutationObserver(() => {
+    if (!disclosure.open || document.hidden || window.matchMedia('print').matches) return;
+    const view = game.getBoundingClientRect();
+    if (view.bottom < 0 || view.top >= window.innerHeight) return;
+    const clearTop = nav.offsetHeight + 16;
+    const clearBottom = window.innerHeight - 8;
+    const controlsBottom = actions.getBoundingClientRect().bottom;
+    if (view.top >= clearTop - 4 && controlsBottom <= clearBottom) return;
+    if (controlsBottom - view.top <= clearBottom - clearTop) {
+      game.scrollIntoView({block:'start', behavior:'instant'});
+    }
+  });
+  keepVisible.observe(game, {attributeFilter:['data-stage']});
+  function followLink() {
+    if (location.hash !== '#wp1-illustration') return;
+    if (disclosure.open) reveal();
+    else disclosure.open = true;
+  }
+  window.addEventListener('hashchange', followLink);
+  followLink();
 })();
 
 let printPanels = [];
 window.addEventListener('beforeprint', () => {
-  printPanels = Array.from(document.querySelectorAll('details:not([open])'));
+  printPanels = Array.from(document.querySelectorAll('details:not([open]):not(#wp1-illustration)'));
   for (const panel of printPanels) panel.open = true;
 });
 window.addEventListener('afterprint', () => {
