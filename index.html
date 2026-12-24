@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runjie (Roger) Geng — Finance, ICEF HSE</title>
+  <meta name="description" content="Academic homepage of Runjie (Roger) Geng, Assistant Professor in Finance at ICEF, Higher School of Economics in Moscow." />
+
+  <!-- =====================================================================
+       TYPOGRAPHY: Source Serif 4 (headings) + Inter (body & UI)
+       ===================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =====================================================================
+       KATEX (LaTeX Math Rendering)
+       Any text wrapped in $...$ (inline) or $$...$$ (display) renders as math.
+       ===================================================================== -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- =====================================================================
+       STYLES: Clean, timeless academic design (edit colors in :root below)
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-page: #fcfcfd;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f6f9;
+      --text-primary: #1e242b;
+      --text-secondary: #52606d;
+      --text-muted: #6b7785;
+      --accent: #1d4e89;
+      --accent-hover: #153a66;
+      --accent-soft: #eef4fb;
+      --border: #e4e8ee;
+      --border-strong: #d0d7e2;
+      --badge-rr-bg: #fef6e7;
+      --badge-rr-text: #8a5300;
+      --badge-rr-border: #f3d9a4;
+      --badge-pub-bg: #eef4fb;
+      --badge-pub-text: #1d4e89;
+      --badge-pub-border: #cfe0f5;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --max-width: 820px;
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Sticky Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(252, 252, 253, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.75rem 1.25rem 4rem;
+    }
+
+    /* Hero / Header Section */
+    .hero {
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .hero-affiliation {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0 0 1.25rem;
+    }
+
+    .hero-bio {
+      margin: 0 0 1.25rem;
+      color: var(--text-primary);
+      max-width: 68ch;
+    }
+
+    .interests-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 0.55rem;
+    }
+
+    .interests-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1.6rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .interest-pill {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.52rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #ffffff;
+      background-color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.52rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    .section {
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0 0 1.4rem;
+      color: var(--text-primary);
+    }
+
+    /* Paper Cards */
+    .paper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .paper-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .paper-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 10px rgba(30, 36, 43, 0.04);
+    }
+
+    .paper-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .paper-title a {
+      color: var(--text-primary);
+    }
+
+    .paper-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .paper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.8rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .badge-pub {
+      background-color: var(--badge-pub-bg);
+      color: var(--badge-pub-text);
+      border: 1px solid var(--badge-pub-border);
+    }
+
+    .badge-rr {
+      background-color: var(--badge-rr-bg);
+      color: var(--badge-rr-text);
+      border: 1px solid var(--badge-rr-border);
+    }
+
+    /* Paper Action Buttons */
+    .paper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.78rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--accent);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .action-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    .action-btn[aria-expanded="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .action-btn .chevron {
+      display: inline-block;
+      font-size: 0.72rem;
+      transition: transform 0.2s ease;
+    }
+
+    .action-btn[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .paper-note {
+      margin: 0.65rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Collapsible Panels (Abstract & BibTeX) */
+    .collapsible-panel {
+      display: none;
+      margin-top: 1rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .collapsible-panel.is-open {
+      display: block;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .abstract-text {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .bibtex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .bibtex-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background-color: #e6f6ec;
+      border-color: #84cfa0;
+      color: #166534;
+    }
+
+    .bibtex-code {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Work in Progress */
+    .wip-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .wip-list li {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .site-footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      .nav-inner {
+        padding: 0.75rem 1rem;
+      }
+      .nav-links {
+        gap: 0.9rem;
+      }
+      .container {
+        padding: 2rem 1rem 3rem;
+      }
+      .paper-card {
+        padding: 1.1rem 1.15rem;
+      }
+    }
+
+    /* Clean Print Styling */
+    @media print {
+      .site-nav,
+      .paper-actions,
+      .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .paper-card {
+        border: none;
+        padding: 0.5rem 0;
+        box-shadow: none;
+      }
+      .collapsible-panel {
+        display: block !important;
+        border-top: none;
+        padding-top: 0.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       TOP NAVIGATION
+       ===================================================================== -->
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#about">Runjie (Roger) Geng</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Research</a></li>
+        <li><a href="#working-papers">Working Papers</a></li>
+        <li><a href="#work-in-progress">Work in Progress</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===================================================================
+         HERO / ABOUT SECTION
+         =================================================================== -->
+    <header id="about" class="hero">
+      <h1>Runjie (Roger) Geng</h1>
+      <p class="hero-affiliation">
+        Assistant Professor in Finance, ICEF, Higher School of Economics (Moscow)
+      </p>
+      <p class="hero-bio">
+        Welcome! I am an Assistant Professor in Finance at the International College of
+        Economics and Finance (ICEF), Higher School of Economics in Moscow.
+      </p>
+
+      <p class="interests-label">Research Interests</p>
+      <ul class="interests-list">
+        <li class="interest-pill">Asset Pricing</li>
+        <li class="interest-pill">Financial Economics</li>
+        <li class="interest-pill">Behavioral Macro-Finance</li>
+        <li class="interest-pill">General Equilibrium Theory</li>
+      </ul>
+
+      <div class="hero-actions">
+        <a
+          class="btn-primary"
+          href="https://drive.google.com/file/d/15hR_IIjNvYBOJrQooYTsHCx0IyJ2sGXc/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          CV (PDF)
+        </a>
+        <a class="btn-outline" href="mailto:rgeng@hse.ru">
+          Email
+        </a>
+
+        <!-- Optional Academic Profiles: remove the comment markers below when ready -->
+        <!--
+        <a class="btn-outline" href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a class="btn-outline" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=YOUR_ID" target="_blank" rel="noopener noreferrer">SSRN</a>
+        <a class="btn-outline" href="https://orcid.org/YOUR-ORCID-ID" target="_blank" rel="noopener noreferrer">ORCID</a>
+        -->
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         PUBLICATIONS SECTION
+         =================================================================== -->
+    <section id="publications" class="section">
+      <h2 class="section-title">Publications</h2>
+
+      <div class="paper-list">
+
+        <!-- Publication 1 -->
+        <article class="paper-card">
+          <h3 class="paper-title">
+            <a
+              href="https://www.sciencedirect.com/science/article/pii/S0304406823000599"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Stochastic overlapping generations with non-convex budget sets
+            </a>
+          </h3>
+          <div class="paper-meta">
+            <span>with Felix Kubler</span>
+            <span class="badge badge-pub">Journal of Mathematical Economics, 112 (2024), 102987</span>
+          </div>
+
+          <div class="paper-actions">
+            <a
+              class="action-btn"
+              href="https://www.sciencedirect.com/science/article/pii/S0304406823000599"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Published Paper ↗
+            </a>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="pub1-abstract"
+              aria-expanded="false"
+            >
+              Abstract <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="pub1-bibtex"
+              aria-expanded="false"
+            >
+              BibTeX
+            </button>
+          </div>
+
+          <div id="pub1-abstract" class="collapsible-panel">
+            <p class="abstract-text">
+              Non-convexities and discrete choices have become important modeling tools in modern macro-economics. Unfortunately, existence of competitive equilibria in the presence of such non-convexities is not always ensured and most results on the existence of equilibrium that can be found in the literature consider a very general model and are not directly applicable to the macro-models used in the literature. In this paper we explain the three main problems one needs to face when proving existence and give simple sufficient conditions for the existence of competitive equilibria in stochastic OLG models with discrete choices and non-convex preferences. We also consider a version of the model without aggregate uncertainty but with bankruptcy and default and prove existence of a steady state equilibrium.
+            </p>
+          </div>
+
+          <div id="pub1-bibtex" class="collapsible-panel">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="copy-btn" data-copy="pub1-bib-code">Copy BibTeX</button>
+            </div>
+            <pre id="pub1-bib-code" class="bibtex-code">@article{geng2024stochastic,
+  title   = {Stochastic overlapping generations with non-convex budget sets},
+  author  = {Geng, Runjie and Kubler, Felix},
+  journal = {Journal of Mathematical Economics},
+  volume  = {112},
+  pages   = {102987},
+  year    = {2024},
+  doi     = {10.1016/j.jmateco.2023.102987}
+}</pre>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORKING PAPERS SECTION
+         TIP FOR FUTURE INTERACTIVE DEMOS:
+         Once we build an interactive explainer (e.g., demos/network-trade.html),
+         simply add this button inside the paper's .paper-actions div:
+         <a class="action-btn" href="demos/network-trade.html">Interactive Demo</a>
+         =================================================================== -->
+    <section id="working-papers" class="section">
+      <h2 class="section-title">Working Papers</h2>
+
+      <div class="paper-list">
+
+        <!-- Working Paper 1 -->
+        <article class="paper-card">
+          <h3 class="paper-title">
+            <a
+              href="https://drive.google.com/file/d/1AwYLh4d7o1CfiJEsfLq5lIl_s1tLNQI3/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Recursive equilibrium with relaxed consistency
+            </a>
+          </h3>
+
+          <div class="paper-actions">
+            <a
+              class="action-btn"
+              href="https://drive.google.com/file/d/1AwYLh4d7o1CfiJEsfLq5lIl_s1tLNQI3/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Working Paper (PDF) ↗
+            </a>
+            <a
+              class="action-btn"
+              href="https://notebooklm.link.google/vZg1zZsy03mY"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Audio Overview ↗
+            </a>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp1-abstract"
+              aria-expanded="false"
+            >
+              Abstract <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp1-bibtex"
+              aria-expanded="false"
+            >
+              BibTeX
+            </button>
+          </div>
+
+          <p class="paper-note">
+            Audio overview generated by Google NotebookLM (AI voices; may contain inaccuracies or simplifications—the paper is authoritative).
+          </p>
+
+          <div id="wp1-abstract" class="collapsible-panel">
+            <p class="abstract-text">
+              Recursive equilibrium equates beliefs with laws generated by optimal behavior, yet weak convergence of joint laws need not preserve the conditionals required for recursive decisions. We introduce an equilibrium concept that retains exact optimization under subjective beliefs while allowing a prescribed weak discrepancy between beliefs and generated laws. Under regularity conditions on decisions and law assembly, we prove existence for every positive tolerance and every prescribed evaluation measure. When the implemented transition is also Feller, the evaluation measure can be chosen invariant under equilibrium dynamics. A regularization operator supplies the existence witness, making conditional beliefs stable under weak changes in joint laws. In a compact economy with Krusell–Smith frictions, equilibria exist at every state representation retaining price-relevant information, including moment representations; for deterministic aggregate forecasts, forecast error and joint-law closure bound each other. The framework gives an equilibrium interpretation to represented computation without presupposing an exact recursive equilibrium.
+            </p>
+          </div>
+
+          <div id="wp1-bibtex" class="collapsible-panel">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="copy-btn" data-copy="wp1-bib-code">Copy BibTeX</button>
+            </div>
+            <pre id="wp1-bib-code" class="bibtex-code">@unpublished{geng_relaxed_consistency,
+  title  = {Recursive equilibrium with relaxed consistency},
+  author = {Geng, Runjie},
+  note   = {Working paper}
+}</pre>
+          </div>
+        </article>
+
+        <!-- Working Paper 2 -->
+        <article class="paper-card">
+          <h3 class="paper-title">
+            <a
+              href="https://drive.google.com/file/d/10-TJ7aHMxRtBE7kdglp3TyY1tE0jbcck/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Recursive Equilibrium with Approximately Stationary Beliefs
+            </a>
+          </h3>
+          <div class="paper-meta">
+            <span>with Ally Quan Zhang</span>
+            <span class="badge badge-rr">R&amp;R at Theoretical Economics</span>
+          </div>
+
+          <div class="paper-actions">
+            <a
+              class="action-btn"
+              href="https://drive.google.com/file/d/10-TJ7aHMxRtBE7kdglp3TyY1tE0jbcck/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Working Paper (PDF) ↗
+            </a>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp2-abstract"
+              aria-expanded="false"
+            >
+              Abstract <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp2-bibtex"
+              aria-expanded="false"
+            >
+              BibTeX
+            </button>
+          </div>
+
+          <div id="wp2-abstract" class="collapsible-panel">
+            <p class="abstract-text">
+              This paper studies recursive equilibrium in dynamic stochastic economies with infinitely lived heterogeneous agents when exact stationarity of beliefs is relaxed. Agents optimize exactly and current markets clear exactly, but the belief used to evaluate continuation values is required only to be $\varepsilon$-stationary: the bounded-Lipschitz distance between the belief, a law over states and current outcomes, and its one-period image under the induced transition is at most $\varepsilon$. For every strictly positive $\varepsilon$, we prove the existence of such an equilibrium under standard compactness, continuity, and concavity assumptions. The proof constructs continuous-density approximately stationary beliefs and combines them with a fixed-point argument over temporary-equilibrium transitions. The stationarity residual is then characterized in three ways: its zero-tolerance limit diagnoses whether an exact recursive equilibrium exists, at fixed tolerance it bounds the gap between the belief-implied and the equilibrium transition, and against an empirical law it is computable from data.
+            </p>
+          </div>
+
+          <div id="wp2-bibtex" class="collapsible-panel">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="copy-btn" data-copy="wp2-bib-code">Copy BibTeX</button>
+            </div>
+            <pre id="wp2-bib-code" class="bibtex-code">@unpublished{geng_zhang_stationary,
+  title  = {Recursive Equilibrium with Approximately Stationary Beliefs},
+  author = {Geng, Runjie and Zhang, Ally Quan},
+  note   = {Working paper, R\&amp;R at Theoretical Economics}
+}</pre>
+          </div>
+        </article>
+
+        <!-- Working Paper 3 -->
+        <article class="paper-card">
+          <h3 class="paper-title">
+            Sequential Abatement Decisions: Does the First Mover Lead or Free-Ride?
+          </h3>
+          <div class="paper-meta">
+            <span>with Xiaoliang Li and Ally Quan Zhang</span>
+            <span class="badge badge-rr">R&amp;R at Economic Modelling</span>
+          </div>
+
+          <div class="paper-actions">
+            <!-- Uncomment the link below when a public PDF or SSRN draft is available -->
+            <!--
+            <a class="action-btn" href="YOUR_PDF_OR_SSRN_URL" target="_blank" rel="noopener noreferrer">Working Paper (PDF) ↗</a>
+            -->
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp3-abstract"
+              aria-expanded="false"
+            >
+              Abstract <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp3-bibtex"
+              aria-expanded="false"
+            >
+              BibTeX
+            </button>
+          </div>
+
+          <div id="wp3-abstract" class="collapsible-panel">
+            <p class="abstract-text">
+              This paper examines whether a first mover in emission abatement free-rides or leads in a regulated duopoly where the regulator sets an emissions tax. This rule creates policy feedback because higher aggregate abatement relaxes the ex post optimal tax, which in turn alters the marginal benefit of reducing emissions for both firms. We show that the resulting incentives interact with firm asymmetries through two mechanisms. With an abatement technology advantage, a tax-control motive arises: the leader abates more to exploit lower marginal costs and soften the induced tax. With a production efficiency advantage, a market-share protection channel dominates: higher output increases the leader's emissions base and tax exposure, making abatement more valuable for preserving production rents. In both cases, the leader abates more than the follower when abatement is sufficiently costly. Free-riding reappears only when environmental damages and abatement costs are both low, since policy feedback is too weak to discipline the leader. Output leadership further strengthens these incentives, yielding environmental leadership across all feasible parameters.
+            </p>
+          </div>
+
+          <div id="wp3-bibtex" class="collapsible-panel">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="copy-btn" data-copy="wp3-bib-code">Copy BibTeX</button>
+            </div>
+            <pre id="wp3-bib-code" class="bibtex-code">@unpublished{geng_li_zhang_abatement,
+  title  = {Sequential Abatement Decisions: Does the First Mover Lead or Free-Ride?},
+  author = {Geng, Runjie and Li, Xiaoliang and Zhang, Ally Quan},
+  note   = {Working paper, R\&amp;R at Economic Modelling}
+}</pre>
+          </div>
+        </article>
+
+        <!-- Working Paper 4 -->
+        <article class="paper-card">
+          <h3 class="paper-title">
+            <a
+              href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7072983"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Competitive Equilibrium in a Networked Exchange Economy
+            </a>
+          </h3>
+          <div class="paper-meta">
+            <span>with Steven Kivinen</span>
+          </div>
+
+          <div class="paper-actions">
+            <a
+              class="action-btn"
+              href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7072983"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SSRN Paper ↗
+            </a>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp4-abstract"
+              aria-expanded="false"
+            >
+              Abstract <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <button
+              type="button"
+              class="action-btn"
+              data-toggle="wp4-bibtex"
+              aria-expanded="false"
+            >
+              BibTeX
+            </button>
+          </div>
+
+          <div id="wp4-abstract" class="collapsible-panel">
+            <p class="abstract-text">
+              We study competitive exchange in an economy where trade is restricted to the links of a fixed network with transaction costs. We define a network competitive equilibrium with link-specific prices and establish existence. In a connected network with no transaction costs, equilibrium allocations and prices coincide with those of the Arrow–Debreu economy, but equilibrium trade flows are generally non-unique. With strictly positive transaction costs, equilibrium flows solve a minimum-cost flow problem for their endogenously induced value vectors. Vanishing transaction costs refine the otherwise indeterminate set of frictionless trade-flow implementations. Finally, we study trade flows in specific environments.
+            </p>
+          </div>
+
+          <div id="wp4-bibtex" class="collapsible-panel">
+            <div class="bibtex-header">
+              <span class="bibtex-label">BibTeX Citation</span>
+              <button type="button" class="copy-btn" data-copy="wp4-bib-code">Copy BibTeX</button>
+            </div>
+            <pre id="wp4-bib-code" class="bibtex-code">@unpublished{geng_kivinen_network,
+  title  = {Competitive Equilibrium in a Networked Exchange Economy},
+  author = {Geng, Runjie and Kivinen, Steven},
+  note   = {SSRN Working Paper 7072983}
+}</pre>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK IN PROGRESS SECTION
+         =================================================================== -->
+    <section id="work-in-progress" class="section">
+      <h2 class="section-title">Work in Progress</h2>
+      <ul class="wip-list">
+        <li>Self-justified momentum and puzzles in macro-finance</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION
+         =================================================================== -->
+    <section id="contact" class="section">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div>Email: <a href="mailto:rgeng@hse.ru">rgeng@hse.ru</a></div>
+        <div>ICEF, Higher School of Economics, Moscow</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <span>&copy; <span id="copyright-year">2026</span> Runjie (Roger) Geng</span>
+    <!-- Uncomment below if you add the Craig Mullins banner artwork later:
+    <span>Header image by Craig Mullins (<a href="http://www.goodbrush.com/oils/uxes37jzlf291ymtdzu9c3i9a80hqt" target="_blank" rel="noopener noreferrer">source</a>).</span>
+    -->
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: Collapsible Abstracts, Copy BibTeX, and KaTeX Auto-Render
+       ===================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. Keep footer year current
+      var yearEl = document.getElementById("copyright-year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Smooth expand/collapse for Abstract and BibTeX panels
+      var toggleButtons = document.querySelectorAll("[data-toggle]");
+      toggleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-toggle");
+          var panel = document.getElementById(targetId);
+          if (!panel) return;
+
+          var isOpen = panel.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      // 3. One-click Copy BibTeX with visual confirmation
+      var copyButtons = document.querySelectorAll("[data-copy]");
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var codeId = btn.getAttribute("data-copy");
+          var codeEl = document.getElementById(codeId);
+          if (!codeEl) return;
+
+          var text = codeEl.textContent;
+          var markCopied = function () {
+            var originalText = btn.textContent;
+            btn.textContent = "Copied!";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = originalText;
+              btn.classList.remove("copied");
+            }, 1800);
+          };
+
+          // Fallback-safe copy using a temporary textarea
+          try {
+            var temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            markCopied();
+          } catch (err) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+            }
+          }
+        });
+      });
+
+      // 4. Render LaTeX math ($...$ and $$...$$) via KaTeX
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
