@@ -6,8 +6,8 @@
   <title>Runjie (Roger) Geng — Finance, ICEF HSE</title>
   <meta name="description" content="Research and publications of Runjie (Roger) Geng, Assistant Professor in Finance at ICEF, Higher School of Economics, Moscow.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAgMAAAAOFJJnAAAACVBMVEX///9SeczYWk087T/aAAAAAXRSTlMAQObYZgAAADtJREFUGNNjYMACQkNDA1YtQGKEEmawhgZANCMxGIhigAwgnQFkojACIDbDGWCHhYYy4GUwwGgEAw0AAM1hLOOor6doAAAAAElFTkSuQmCC">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDxwYXRoIGZpbGw9IiM1Mjc5Y2MiIGQ9Ik00IDFIMTFWNEg1VjVINFYxMUg1VjEySDExVjExSDEyVjEwSDhWN0gxNVYxMkgxNFYxNEgxMlYxNUg0VjE0SDJWMTJIMVY0SDJWMkg0WiIvPgogIDxwYXRoIGZpbGw9IiNkODVhNGQiIGQ9Ik0xMiAxSDE1VjRIMTJaIi8+Cjwvc3ZnPgo=">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAB2HAAAdhwGP5fFlAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAMBJREFUWIVj/P//P8NAAqYBtZ2BgYExqPIMWUGwts2YEZt4cNXZ/8Sog4EBD4FRB7DA4ggWd+hxRmqckgoGPgTI1UhqyNyM9sOa2wZfCKD7jNZg8IUAoVxAbTD4QoBUQGy5oL50E1Z1gy8EiI1zYn2Oq4SFgcEXAuTmAnJzy4CHAN0cEFx19j+2UBrwEKC4TUioViQkP+AhQHcHoKeFAQ8BRkI9I1xxSGqLCFc5MfRCAB2Q2kpGN2/whwCtwYCHAAAyQmPNfQ/KSQAAAABJRU5ErkJggg==">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i6IC/Ij4KICA8cGF0aCBmaWxsPSIjNTI3OWNjIiBkPSJNMCAxSDdWM0gwWiBNMSAzSDJWMTJIMVogTTQgM0g2VjE1SDRaIE0yIDVINFY2SDJaIE0yIDhINFY5SDJaIE0wIDExSDdWMTNIMFoiLz4KICA8cGF0aCBmaWxsPSIjNTI3OWNjIiBkPSJNMTAgMUgxMlYxMEgxMVYxMUgxMFYxM0g5VjE0SDhWMTVINlYxNEg3VjEzSDhWMTFIOVY5SDEwWiBNMTEgOEgxM1YxMEgxNFYxMkgxNVYxM0gxNlYxNUgxNFYxNEgxM1YxM0gxMlYxMUgxMVogTTcgNEg5VjdIOFY4SDdaIi8+CiAgPHBhdGggZmlsbD0iI2Q4NWE0ZCIgZD0iTTEzIDRIMTZWN0gxM1oiLz4KPC9zdmc+Cg==">
   <style>
 /* IBM Plex Sans Regular. The original OFL is bundled. */
 @font-face {
@@ -426,18 +426,76 @@ footer { border-top: 1px solid var(--rule); padding: 1.7rem 0 2.65rem; font-size
   [data-ct] .ct-paper { font-size:.94rem; }
 }
 
-/* Keep all the paper's controls together, and keep the audio credit beside its link. */
+/* In-page illustration and audio. */
 #wp1-illustration { --accent: var(--magenta); }
 /* Finish the browser's keyboard focus scroll before changing the active game view. */
 html:has(#wp1-illustration[open]:focus-within) { scroll-behavior: auto; }
 #wp1-illustration .game-panel { margin-top: 1.05rem; }
-#wp1-audio-note { flex: 0 0 100%; order: 1; margin-top: .45rem; }
 @media (max-width: 47.99rem) {
   #wp1-illustration .game-panel { padding-left: .8rem; }
-  #wp1-audio-note { margin-top: .55rem; }
 }
 @media print {
-  #wp1-illustration, #wp1-illustration .game-panel { display: none; }
+  #wp1-illustration, #wp1-illustration .game-panel, #wp1-audio, .audio-panel { display: none; }
+}
+
+/* An inline player in the same column as the abstract, citation and game. */
+.audio-panel { container: player / inline-size; }
+.audio-panel [hidden] { display: none !important; }
+.audio-panel audio { display:block; width:100%; }
+.audio-controls {
+  display: flex; gap: .95rem; align-items: center;
+  font-size: .94rem; color: var(--body); font-variant-numeric: tabular-nums;
+}
+.audio-controls :is(button,input,select):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.audio-toggle {
+  width: 2.65rem; height: 2.65rem; flex: none; display:grid; place-items:center;
+  border:1px solid #daa63e; border-radius:4px; background:#fff9ea; touch-action:manipulation;
+}
+.audio-toggle:hover { background: #fff2cd; }
+.audio-toggle .pixel { color: #a16a07; }
+.audio-toggle .audio-pause, .audio-toggle.is-playing .audio-play { display:none; }
+.audio-toggle.is-playing .audio-pause { display:block; }
+.audio-elapsed,.audio-left { white-space:nowrap; font-size:.9rem; }
+.audio-elapsed { min-width: 5ch; text-align:right; }
+.audio-left { color: var(--quiet); min-width: 6.1ch; }
+.audio-seek {
+  --progress: 0%;
+  --bar: linear-gradient(to right, var(--accent) 0 var(--progress), #dedfdb var(--progress) 100%);
+  margin:0; min-width:0; width:0; flex:1 1 0; height:2.65rem;
+  background:transparent; appearance:none; -webkit-appearance:none;
+  padding:0; accent-color:var(--accent); cursor:pointer; touch-action:pan-y;
+}
+.audio-seek::-webkit-slider-runnable-track { height:4px; background:var(--bar); }
+.audio-seek::-moz-range-track { height:4px; background:var(--bar); }
+.audio-seek::-webkit-slider-thumb {
+  -webkit-appearance:none; appearance:none; height:12px; width:12px;
+  background:var(--accent); border:1px solid #aa7616; margin-top:-4px; border-radius:1px;
+}
+.audio-seek::-moz-range-thumb {
+  height:10px; width:10px; background:var(--accent); border:1px solid #aa7616; border-radius:1px;
+}
+.audio-speed { position:relative; display:flex; align-items:center; flex:none; color:var(--body); }
+.audio-speed select {
+  color:inherit; border:0; border-radius:2px; background:transparent; appearance:none; -webkit-appearance:none;
+  padding:0 1.08rem 0 .32rem; font:inherit; min-height:2.65rem; min-width:3.6rem;
+  cursor:pointer; text-align:center; text-align-last:center;
+}
+.audio-speed select:hover { background:#fff9ea; }
+.audio-speed svg { position:absolute; right:.22rem; color:var(--quiet); pointer-events:none; }
+.audio-panel .note, .audio-error { margin-top:.55rem; max-width:none; }
+.audio-error { color:var(--body); font-size:.92rem; }
+@container player (max-width: 28rem) {
+  .audio-controls { gap:.65rem; }
+  .audio-speed select { font-size:1rem; }
+}
+@container player (max-width: 22rem) {
+  .audio-elapsed { display:none; }
+  .audio-controls { gap:.55rem; }
+  .audio-left { font-size:.84rem; }
+}
+@media (forced-colors:active) {
+  .audio-seek { appearance:auto; }
+  .audio-toggle .pixel { color:ButtonText; }
 }
   </style>
 </head>
@@ -486,7 +544,7 @@ html:has(#wp1-illustration[open]:focus-within) { scroll-behavior: auto; }
         <article id="pub1" aria-labelledby="pub1-title">
           <h3 id="pub1-title"><a href="https://www.sciencedirect.com/science/article/pii/S0304406823000599" target="_blank" rel="noopener noreferrer">Stochastic overlapping generations with non-convex budget sets</a></h3>
           <p class="meta"><span class="collaborators">with <a href="https://sites.google.com/site/fkubler/" target="_blank" rel="noopener noreferrer">Felix Kubler</a></span>
-            <span class="journal">Journal of Mathematical Economics, 112&nbsp;(2024),&nbsp;102987</span></p>
+            <span class="journal">Journal of Mathematical Economics, 107&nbsp;(2023),&nbsp;102866</span></p>
           <p class="question">When do non-convex budgets and discrete choices still allow a competitive equilibrium?</p>
           <div class="actions">
             <a class="action paper" href="https://www.sciencedirect.com/science/article/pii/S0304406823000599" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-paper"/></svg><span class="label">Published paper</span></a>
@@ -503,14 +561,14 @@ html:has(#wp1-illustration[open]:focus-within) { scroll-behavior: auto; }
                   <span>BibTeX citation</span>
                   <button type="button" hidden class="copy" data-copy="pub1-bib-code" aria-live="polite">Copy BibTeX</button>
                 </div>
-                <pre id="pub1-bib-code" tabindex="0">@article{geng2024stochastic,
+                <pre id="pub1-bib-code" tabindex="0">@article{geng2023stochastic,
   title   = {Stochastic overlapping generations with non-convex budget sets},
   author  = {Geng, Runjie and Kubler, Felix},
   journal = {Journal of Mathematical Economics},
-  volume  = {112},
-  pages   = {102987},
-  year    = {2024},
-  doi     = {10.1016/j.jmateco.2023.102987}
+  volume  = {107},
+  pages   = {102866},
+  year    = {2023},
+  doi     = {10.1016/j.jmateco.2023.102866}
 }</pre>
               </div>
             </details>
@@ -545,6 +603,33 @@ html:has(#wp1-illustration[open]:focus-within) { scroll-behavior: auto; }
   author = {Geng, Runjie},
   note   = {Working paper}
 }</pre>
+              </div>
+            </details>
+            <details id="wp1-audio" class="audio">
+              <summary><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-sound"/></svg><span class="label">Audio overview</span></summary>
+              <div class="panel audio-panel" role="group" aria-label="Audio overview of Recursive equilibrium with relaxed consistency" aria-describedby="wp1-audio-note">
+                <audio controls preload="none" aria-label="Relaxed consistency in recursive macroeconomics" src="assets/relaxed-consistency.m4a"></audio>
+                <div class="audio-controls" hidden>
+                  <button type="button" class="audio-toggle" aria-label="Play audio" title="Play">
+                    <svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16">
+                      <path class="audio-play" d="M3 1H5V2H7V3H9V5H11V6H13V7H15V9H13V10H11V11H9V13H7V14H5V15H3Z"/>
+                      <path class="audio-pause" d="M2 1H6V15H2ZM10 1H14V15H10Z"/>
+                    </svg>
+                  </button>
+                  <span class="audio-elapsed" aria-hidden="true">0:00</span>
+                  <input class="audio-seek" type="range" min="0" max="1277" value="0" step="1" aria-label="Seek in audio overview" aria-valuetext="0:00 of 21:17">
+                  <span class="audio-left" aria-hidden="true" title="Time remaining">−21:17</span>
+                  <label class="audio-speed">
+                    <select aria-label="Playback speed" title="Playback speed">
+                      <option value="1">1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                    <svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0H2V2H4V4H6V2H8V0H10V2H8V4H6V6H4V4H2V2H0Z"/></svg>
+                  </label>
+                </div>
+                <div class="audio-error" role="status" hidden>Audio couldn’t load. <a href="https://notebooklm.link.google/vZg1zZsy03mY" target="_blank" rel="noopener noreferrer">Listen on NotebookLM</a></div>
+                <p class="note" id="wp1-audio-note">This AI narration by Google NotebookLM may contain errors. See the paper for the full argument.</p>
               </div>
             </details>
             <details id="wp1-illustration">
@@ -966,8 +1051,6 @@ html:has(#wp1-illustration[open]:focus-within) { scroll-behavior: auto; }
 </section>
               </div>
             </details>
-            <a class="action audio" aria-describedby="wp1-audio-note" href="https://notebooklm.link.google/vZg1zZsy03mY" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="pixel" width="16" height="16" viewBox="0 0 16 16"><use href="#px-sound"/></svg><span class="label">Audio overview</span></a>
-            <p class="note" id="wp1-audio-note">This AI narration by Google NotebookLM may contain errors. See the paper for the full argument.</p>
           </div>
         </article>
 
@@ -1220,13 +1303,133 @@ html:has(#wp1-illustration[open]:focus-within) { scroll-behavior: auto; }
 
 let printPanels = [];
 window.addEventListener('beforeprint', () => {
-  printPanels = Array.from(document.querySelectorAll('details:not([open]):not(#wp1-illustration)'));
+  printPanels = Array.from(document.querySelectorAll('details:not([open]):not(#wp1-illustration):not(#wp1-audio)'));
   for (const panel of printPanels) panel.open = true;
 });
 window.addEventListener('afterprint', () => {
   for (const panel of printPanels) panel.open = false;
   printPanels = [];
 });
+  </script>
+  <script>
+/* The recording stays on this site. Use the native player when scripts are disabled. */
+(() => {
+  const disclosure = document.getElementById('wp1-audio');
+  const find = sel => disclosure.querySelector(sel);
+  const audio = find('audio');
+  if (!audio || typeof audio.play !== 'function') return;
+  const panel = find('.audio-panel');
+  const controls = find('.audio-controls');
+  const toggle = find('.audio-toggle');
+  const seek = find('.audio-seek');
+  const elapsed = find('.audio-elapsed');
+  const left = find('.audio-left');
+  const speed = find('select');
+  const error = find('.audio-error');
+  const seconds = () => Number.isFinite(audio.duration) && audio.duration > 0
+    ? audio.duration : Number(seek.max);
+  let pending = null;
+
+  function clock(time) {
+    const whole = Math.floor(Math.max(0,time));
+    return Math.floor(whole/60) + ':' + String(whole%60).padStart(2,'0');
+  }
+  function update() {
+    const length = seconds();
+    const t = Math.min(length, pending ?? audio.currentTime);
+    seek.max = String(Math.round(length));
+    seek.value = String(Math.floor(t));
+    seek.style.setProperty('--progress', (100 * t/length) + '%');
+    const now = clock(t);
+    const total = clock(length);
+    elapsed.textContent = now;
+    left.textContent = '−' + clock(Math.max(0,Math.floor(length)-Math.floor(t)));
+    seek.setAttribute('aria-valuetext', now + ' of ' + total);
+  }
+  function state() {
+    const playing = !audio.paused && !audio.ended;
+    const label = playing ? 'Pause' : audio.ended ? 'Replay' : 'Play';
+    toggle.classList.toggle('is-playing',playing);
+    toggle.setAttribute('aria-label',label+' audio');
+    toggle.title = label;
+  }
+  function setSpeed() {
+    audio.defaultPlaybackRate = Number(speed.value);
+    audio.playbackRate = Number(speed.value);
+  }
+  function ready() {
+    if (pending !== null) {
+      audio.currentTime = Math.min(pending,seconds());
+      pending = null;
+    }
+    setSpeed();
+    update();
+  }
+  function fail() {
+    state();
+    error.hidden = false;
+  }
+  toggle.addEventListener('click', async () => {
+    if (!audio.paused) { audio.pause(); return; }
+    error.hidden = true;
+    if (audio.error) audio.load();
+    if (audio.ended) audio.currentTime = 0;
+    setSpeed();
+    try { await audio.play(); }
+    catch (e) { if (e.name !== 'AbortError') fail(); }
+  });
+  seek.addEventListener('input', () => {
+    const target = seek.valueAsNumber;
+    if (audio.readyState >= 1) {
+      audio.currentTime = target;
+    } else {
+      const first = pending === null;
+      pending = target;
+      if (first) {
+        audio.preload = 'metadata';
+        audio.load();
+      }
+    }
+    update();
+  });
+  speed.addEventListener('change', setSpeed);
+  audio.addEventListener('loadedmetadata', ready);
+  for (const name of ['timeupdate','durationchange','seeked']) audio.addEventListener(name, update);
+  for (const name of ['play','pause','ended']) audio.addEventListener(name, state);
+  audio.addEventListener('playing', () => {
+    if (!disclosure.open) audio.pause();
+    error.hidden = true;
+  });
+  audio.addEventListener('error', fail);
+
+  function reveal() {
+    if (!disclosure.open) { audio.pause(); return; }
+    if (window.matchMedia('print').matches) return;
+    const rect = panel.getBoundingClientRect();
+    const top = document.querySelector('.nav').offsetHeight + 16;
+    const bottom = window.innerHeight - 16;
+    if (rect.top >= top && rect.bottom <= bottom) return;
+    const target = [disclosure.closest('article'),find('summary'),panel].find(el =>
+      rect.bottom - el.getBoundingClientRect().top <= bottom - top
+    );
+    (target || panel).scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function follow() {
+    if (location.hash !== '#wp1-audio') return;
+    if (disclosure.open) reveal();
+    else disclosure.open = true;
+  }
+  disclosure.addEventListener('toggle', reveal);
+  window.addEventListener('hashchange',follow);
+  window.addEventListener('pagehide',() => audio.pause());
+  audio.controls = false;
+  audio.hidden = true;
+  controls.hidden = false;
+  if (audio.readyState >= 1) ready();
+  else update();
+  state();
+  follow();
+})();
   </script>
 </body>
 </html>
